@@ -32,7 +32,7 @@ async function start() {
     height: H,
     backgroundColor: '#07031a',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    render: { antialias: true, pixelArt: false, roundPixels: false, powerPreference: 'high-performance' },
+    render: { antialias: true, pixelArt: false, roundPixels: false, powerPreference: 'high-performance', maxTextures: 8 },
     input: { activePointers: 3, gamepad: false },
     fps: { target: 60 },
     disableContextMenu: true,
@@ -41,6 +41,8 @@ async function start() {
   });
   installInput(game);
   window.__game = game;
+  // Android immersive mode and rotation settle after the first layout: measure again.
+  window.addEventListener('resize', () => { setTimeout(() => game.scale.refresh(), 100); setTimeout(() => game.scale.refresh(), 600); });
 
   const suspend = (s) => {
     setSuspended(s);
