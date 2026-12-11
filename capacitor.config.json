@@ -1,0 +1,6 @@
+{
+  "appId": "com.ibfix.plishat",
+  "appName": "Plishat Hatarnegolot",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#120a2e", "allowMixedContent": false }
+}

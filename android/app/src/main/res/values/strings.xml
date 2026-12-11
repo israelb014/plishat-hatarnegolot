@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Plishat Hatarnegolot</string>
+    <string name="title_activity_main">Plishat Hatarnegolot</string>
+    <string name="package_name">com.ibfix.plishat</string>
+    <string name="custom_url_scheme">com.ibfix.plishat</string>
+</resources>
