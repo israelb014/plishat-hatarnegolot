@@ -39,7 +39,7 @@ export function difficulty(level) {
 export function bossStats(level) {
   const hard = level === 10;
   return {
-    hp: hard ? 360 : 180,
+    hp: hard ? 300 : 150,
     attackEvery: hard ? 1.35 : 2.2,
     spreadMin: hard ? 7 : 5,
     spreadMax: hard ? 9 : 7,

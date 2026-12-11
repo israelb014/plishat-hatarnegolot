@@ -10,6 +10,7 @@ export default class HUD extends Phaser.Scene {
     this.g = data.game;
     const g = this.g;
     this.cache = {};
+    this._wave = null; this._total = 1;
     this.pauseBtn = iconButton(this, W - 70, 66, 'icon_pause', () => g.pauseGame(), 96);
     this.drum = drumstickCounter(this, 70, 62, save.data.drumsticks, 46);
 

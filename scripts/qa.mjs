@@ -69,6 +69,16 @@ if (want('boss')) {
   await p.keyboard.press('Escape'); await wait(600); await shot(p, '22-pause');
   await p.close();
 }
+if (want('bosskill')) {
+  for (const lv of [5, 10]) {
+    const p = await page(`level=${lv}&boss&bot&god`);
+    const t0 = Date.now(); let s;
+    while (Date.now() - t0 < 180000) { s = await state(p); if (s && s.ended) break; await wait(2000); }
+    console.log('boss level', lv, Math.round((Date.now() - t0) / 1000) + 's', JSON.stringify(s));
+    await wait(4500); await shot(p, `23-boss${lv}-results`);
+    await p.close();
+  }
+}
 if (want('gameover')) {
   const p = await page('level=2');
   await wait(4500);

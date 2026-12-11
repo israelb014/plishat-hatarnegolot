@@ -68,6 +68,9 @@ export default class Game extends Phaser.Scene {
     this.touchMode = isCoarse();
     this.touch = null;
     this.boss = null;
+    this.bossDone = false;
+    this.vacuum = false;
+    this.hudMissileTap = false;
     this.diveTimer = 2;
 
     enter(this);
@@ -250,13 +253,25 @@ export default class Game extends Phaser.Scene {
     if (this.ended) return;
     this.ended = true;
     this.phase = 'complete';
+    this.vacuum = true;
     save.write();
-    this.time.delayedCall(1300, () => {
+    // let the last drumsticks fly into the ship first (at most 4 seconds)
+    const t0 = this.time.now;
+    const waitDrops = () => {
+      if (this.drops.count() > 0 && this.time.now - t0 < 4000) { this.time.delayedCall(200, waitDrops); return; }
+      this.finishLevel();
+    };
+    waitDrops();
+  }
+
+  finishLevel() {
+    save.write();
+    this.time.delayedCall(600, () => {
       // ships fly up and away
       this.ps.forEach((p) => { if (p.alive) this.tweens.add({ targets: p.sprite, y: -200, duration: 900, ease: 'Quad.easeIn' }); });
       sfx.powerup();
     });
-    this.time.delayedCall(2300, () => {
+    this.time.delayedCall(1600, () => {
       const lost = this.ps.reduce((a, p) => a + p.livesLost, 0);
       const stars = starsFor(lost);
       const score = this.ps.reduce((a, p) => a + p.score, 0);
@@ -745,7 +760,10 @@ export default class Game extends Phaser.Scene {
         if (dd < nd) { nd = dd; near = p; }
       }
       if (near && nd < 70 + (d.gift ? 15 : 0)) { this.collect(o, near); return; }
-      if (near && nd < 120 + 50) {
+      if (near && this.vacuum) {
+        const k = Math.min(1, (1500 * dt) / nd);
+        o.x += (near.x - o.x) * k; o.y += (near.y - o.y) * k;
+      } else if (near && nd < 120 + 50) {
         const k = Math.min(1, (900 * dt) / nd);
         o.x += (near.x - o.x) * k; o.y += (near.y - o.y) * k;
       } else {
@@ -913,7 +931,8 @@ export default class Game extends Phaser.Scene {
       }
       this.enemies.each((e) => this.killEnemy(e, owner));
     });
-    this.time.delayedCall(5600, () => {
+    this.time.delayedCall(3400, () => { this.vacuum = true; });
+    this.time.delayedCall(4200, () => {
       this.boss = null;
       this.bossDone = true;
       this.levelComplete();
