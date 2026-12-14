@@ -1,0 +1,18 @@
+// generated at build time
+const CACHE = 'plishat-1.0.0';
+const FILES = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/mascot_logo_ring-CunOZkf_.png","assets/bg_blue_nebula-BtaaVuQY.png","assets/bg_earth-DndoKSOE.png","assets/bg_purple_nebula-D48pL-te.png","assets/bg_red_nebula_boss-PmpaToh2.png","assets/boss_egg-MD3ts2X0.png","assets/boss_hen-CY6DbaUS.png","assets/boss_hen_damaged-DyIcMbTC.png","assets/armored_chicken_wings_down-O4XZB5kX.png","assets/armored_chicken_wings_up-abpuTtxn.png","assets/chicken_wings_down-DsvdfBCW.png","assets/chicken_wings_up-DjsE_CGU.png","assets/fast_chicken_wings_down-lUzzAaSw.png","assets/fast_chicken_wings_up-Ck4trncO.png","assets/icon_back-DDD1gTZ_.png","assets/icon_gamepad-FDGCEb5o.png","assets/icon_lock-BTftXRjW.png","assets/icon_keyboard-CID_4_nZ.png","assets/icon_pause-BiHOIKRl.png","assets/icon_settings-DVDcW--i.png","assets/icon_sound_off-h3Mdrv-w.png","assets/icon_sound_on-DflZZGxU.png","assets/icon_trophy-z_FRl9GI.png","assets/icon_two_users-C7vL892r.png","assets/icon_user-Dfgnl2IR.png","assets/icon_wrench-CyPaQUNj.png","assets/egg-DBIif2Ws.png","assets/drumstick-STM1-LqN.png","assets/egg_splat-l_HXHiBS.png","assets/feather-Cn3aZcXB.png","assets/gift_blue-D6n9d4c6.png","assets/gift_green-B5Jbjk16.png","assets/gift_red-BDTUAWl7.png","assets/shield_bubble-CpK66fw3.png","assets/mascot_laughing-BhBfOieo.png","assets/planet_01-D_sdRcSu.png","assets/planet_02-D2AKicda.png","assets/planet_03-8_m2xijw.png","assets/planet_04-REkRDqKR.png","assets/planet_05-DjEQtyKe.png","assets/planet_07-BPGbdPrF.png","assets/planet_06-DWKAWua6.png","assets/planet_08-BJS-4Pmk.png","assets/planet_09-CS1yAVWd.png","assets/planet_10-Bk-s3OhF.png","assets/planet_boss-AUXLduQn.png","assets/laser_blue-JJ86qy7N.png","assets/laser_orange-Bv3bat8r.png","assets/missile-DG4fWXkW.png","assets/p1_ship-Di-IQ2dz.png","assets/p1_ship_left-4FNuGofd.png","assets/p1_ship_right-CueI4Wu1.png","assets/p2_ship-RpLeKe8V.png","assets/p2_ship_left-DiM0mq_q.png","assets/p2_ship_right-DyXvfxlx.png","assets/banner-BdiVeesc.png","assets/button_blue-4i9mLwWQ.png","assets/button_orange-Di0w45aU.png","assets/button_purple-Cl6ECQZJ.png","assets/button_square-DHJ-DM8b.png","assets/coin_drumstick-fQiY0Ret.png","assets/hangar_platform-BTQAgCtn.png","assets/life_ship-Bs1garUd.png","assets/panel-HH7uigjc.png","assets/button_red-DHdiYHK-.png","assets/progress_ring-BIgy-rNs.png","assets/star_empty-Cor73xui.png","assets/star_filled-C66GZxT4.png","assets/rubik-hebrew-500-normal-B_5jqoVI.woff2","assets/rubik-hebrew-800-normal-CEoY7Wj3.woff2","assets/rubik-latin-500-normal-1os41rQk.woff2","assets/rubik-hebrew-900-normal-CNJSgxQA.woff2","assets/rubik-latin-800-normal-BtaGuVpR.woff2","assets/rubik-latin-900-normal-Cz6GdZLE.woff2","assets/download-CmUiscnj.css","assets/fonts-Bsy_-eCo.css","assets/download-CWuMzwMD.js","assets/main-BFGjmDQT.js","assets/fonts-DbUS62TH.js"];
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match(req).then((r) => r || caches.match('index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+});
